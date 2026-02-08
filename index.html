@@ -3,124 +3,312 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phonemic Spinner</title>
+  <title>First Sounds — Learn Phonics</title>
+  <meta name="description" content="A fun, interactive phonics game helping children master letter sounds through play." />
+  <meta name="theme-color" content="#6C5CE7" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- On-boarding modal -->
-  <div class="onboarding-modal" id="onboarding" role="dialog" aria-labelledby="onboard-heading">
-    <div class="modal-content">
-      <img src="images/mascot.png" alt="Giri mascot smiling and waving" class="modal-mascot" />
-      <p id="onboard-heading">Hi! I’m Giri! Click a letter, then press Spin to start.</p>
-      <button id="start-button" type="button">Let’s Go!</button>
-    </div>
-  </div>
 
-  <!-- Settings modal -->
-  <div class="settings-modal" id="settings-modal" role="dialog" aria-labelledby="settings-heading" style="display:none">
-    <div class="modal-content">
-      <h2 id="settings-heading">Settings</h2>
-      <label for="voice-select">Voice:</label>
-      <select id="voice-select"></select>
-      <button id="reset-progress" type="button">Reset Progress</button>
-      <button id="close-settings" type="button">Close</button>
-    </div>
-  </div>
-
-  <!-- Main app -->
-  <main class="spinner-container" aria-live="polite">
-    <!-- Header -->
-    <header class="welcome-message">
-      <div class="banner">
-        <img src="images/banner.png" alt="Phonemic Spinner Banner with Giri mascot" />
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN: Profile Selector                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="screen-profiles" class="screen active">
+    <div class="profiles-container">
+      <div class="profiles-header">
+        <img src="images/mascot.png" alt="Giri mascot" class="profiles-mascot" />
+        <h1 class="app-title">First Sounds</h1>
+        <p class="app-subtitle">Who's playing today?</p>
       </div>
-      <img src="images/mascot.png" alt="" class="mascot" aria-hidden="true" />
-      <div class="star-counter" aria-label="Stars collected">
-        <span id="star-count">0</span> ⭐
-      </div>
-      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
-        <span class="emoji" aria-hidden="true">🌙</span>
-        <span class="label">Dark Mode</span>
+      <div id="profile-list" class="profile-list"></div>
+      <button id="add-profile-btn" class="btn btn-accent" type="button">
+        <span class="btn-icon">+</span> Add Player
       </button>
-    </header>
-
-    <button id="settings-button" type="button" aria-label="Voice settings">
-      <span class="emoji" aria-hidden="true">⚙️</span>
-    </button>
-    
-    <!-- Letter-set tabs -->
-    <nav class="letter-group-tabs" role="tablist">
-      <button class="tab-btn selected" role="tab" aria-controls="group-1" data-group="1" aria-selected="true">A–E</button>
-      <button class="tab-btn" role="tab" aria-controls="group-2" data-group="2">F–J</button>
-      <button class="tab-btn" role="tab" aria-controls="group-3" data-group="3">K–O</button>
-      <button class="tab-btn" role="tab" aria-controls="group-4" data-group="4">P–T</button>
-      <button class="tab-btn" role="tab" aria-controls="group-5" data-group="5">U–Z</button>
-    </nav>
-    <div class="progress-bar" id="progress-bar"></div>
-
-    <!-- Letter grids -->
-    <section id="group-1" class="letter-grid active" role="tabpanel">
-      <button class="letter-btn selected" data-letter="all">All</button>
-      <button class="letter-btn" data-letter="A">A</button>
-      <button class="letter-btn" data-letter="B">B</button>
-      <button class="letter-btn" data-letter="C">C</button>
-      <button class="letter-btn" data-letter="D">D</button>
-      <button class="letter-btn" data-letter="E">E</button>
-    </section>
-    <section id="group-2" class="letter-grid" role="tabpanel" hidden>
-      <button class="letter-btn" data-letter="F">F</button>
-      <button class="letter-btn" data-letter="G">G</button>
-      <button class="letter-btn" data-letter="H">H</button>
-      <button class="letter-btn" data-letter="I">I</button>
-      <button class="letter-btn" data-letter="J">J</button>
-    </section>
-    <section id="group-3" class="letter-grid" role="tabpanel" hidden>
-      <button class="letter-btn" data-letter="K">K</button>
-      <button class="letter-btn" data-letter="L">L</button>
-      <button class="letter-btn" data-letter="M">M</button>
-      <button class="letter-btn" data-letter="N">N</button>
-      <button class="letter-btn" data-letter="O">O</button>
-    </section>
-    <section id="group-4" class="letter-grid" role="tabpanel" hidden>
-      <button class="letter-btn" data-letter="P">P</button>
-      <button class="letter-btn" data-letter="Q">Q</button>
-      <button class="letter-btn" data-letter="R">R</button>
-      <button class="letter-btn" data-letter="S">S</button>
-      <button class="letter-btn" data-letter="T">T</button>
-    </section>
-    <section id="group-5" class="letter-grid" role="tabpanel" hidden>
-      <button class="letter-btn" data-letter="U">U</button>
-      <button class="letter-btn" data-letter="V">V</button>
-      <button class="letter-btn" data-letter="W">W</button>
-      <button class="letter-btn" data-letter="Y">Y</button>
-      <button class="letter-btn" data-letter="Z">Z</button>
-    </section>
-
-    <!-- Guess options (new) -->
-    <div id="guess-options" style="display: none; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;"></div>
-
-    <!-- Current word & image -->
-    <div class="word-display"><p id="current-word"></p></div>
-    <figure class="image-frame" id="image-container">
-      <img id="word-image" src="images/placeholder.png" alt="Placeholder silhouette; press Spin" />
-      <img id="frame-overlay" src="images/frame-bg.png" alt="" aria-hidden="true" />
-    </figure>
-
-    <!-- Prompt -->
-    <p id="question">Press Spin to start!</p>
-
-    <!-- Controls -->
-    <div class="controls">
-      <button id="spin-button" type="button" aria-label="Spin for a new word"><span class="icon">↻</span></button>
-      <button id="hear-word-button" type="button" aria-label="Hear the word"><span class="icon">🗣️</span></button>
-      <button id="play-sound-button" type="button" aria-label="Reveal initial sound"><span class="icon">▶</span></button>
-      <button id="read-question-button" type="button" aria-label="Read the question aloud"><span class="icon">📢</span></button>
+      <button id="parent-dashboard-btn" class="btn btn-ghost" type="button">
+        Parent Dashboard
+      </button>
     </div>
+  </div>
 
-    <p id="answer" aria-live="polite"></p>
-  </main>
+  <!-- New Profile Modal -->
+  <div id="new-profile-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <h2>New Player</h2>
+      <label for="profile-name-input">Name</label>
+      <input id="profile-name-input" type="text" maxlength="12" placeholder="Enter name…" autocomplete="off" />
+      <p class="modal-label">Pick an avatar</p>
+      <div id="avatar-picker" class="avatar-picker"></div>
+      <div class="modal-actions">
+        <button id="cancel-profile-btn" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="save-profile-btn" class="btn btn-primary" type="button">Create</button>
+      </div>
+    </div>
+  </div>
 
-  <script src="script.js" defer></script>
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN: Main Game                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+    <div class="game-container">
+
+      <!-- Top bar -->
+      <header class="game-header">
+        <button id="back-to-profiles" class="btn-icon-only" type="button" aria-label="Back to profiles">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="player-info">
+          <div id="player-avatar-small" class="avatar-small"></div>
+          <span id="player-name-display" class="player-name"></span>
+        </div>
+        <div class="header-stats">
+          <div class="xp-badge" id="level-badge">
+            <span class="level-num" id="level-display">1</span>
+            <span class="level-label">LVL</span>
+          </div>
+          <div class="star-badge">
+            <span id="star-count">0</span>
+            <svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="#FFD93D"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn-icon-only" type="button" aria-label="Toggle theme">
+            <svg id="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <svg id="theme-icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button id="settings-button" class="btn-icon-only" type="button" aria-label="Settings">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- XP Progress Bar -->
+      <div class="xp-bar-container">
+        <div class="xp-bar" id="xp-bar"></div>
+        <span class="xp-text" id="xp-text">0 / 100 XP</span>
+      </div>
+
+      <!-- Daily Challenge Banner -->
+      <div id="daily-challenge-banner" class="daily-banner" hidden>
+        <div class="daily-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="daily-text">
+          <strong>Daily Challenge</strong>
+          <span id="daily-desc">Complete today's special word!</span>
+        </div>
+        <button id="daily-play-btn" class="btn btn-small btn-accent" type="button">Play</button>
+      </div>
+
+      <!-- Letter Group Tabs -->
+      <nav class="letter-tabs" role="tablist">
+        <button class="tab selected" role="tab" data-group="1" aria-selected="true">A–E</button>
+        <button class="tab" role="tab" data-group="2">F–J</button>
+        <button class="tab" role="tab" data-group="3">K–O</button>
+        <button class="tab" role="tab" data-group="4">P–T</button>
+        <button class="tab" role="tab" data-group="5">U–Z</button>
+      </nav>
+
+      <!-- Group progress -->
+      <div class="group-progress-bar">
+        <div class="group-progress-fill" id="group-progress-fill"></div>
+      </div>
+
+      <!-- Letter Grids -->
+      <section id="group-1" class="letter-grid active" role="tabpanel">
+        <button class="letter-chip selected" data-letter="all">ALL</button>
+        <button class="letter-chip" data-letter="A">A</button>
+        <button class="letter-chip" data-letter="B">B</button>
+        <button class="letter-chip" data-letter="C">C</button>
+        <button class="letter-chip" data-letter="D">D</button>
+        <button class="letter-chip" data-letter="E">E</button>
+      </section>
+      <section id="group-2" class="letter-grid" role="tabpanel" hidden>
+        <button class="letter-chip" data-letter="F">F</button>
+        <button class="letter-chip" data-letter="G">G</button>
+        <button class="letter-chip" data-letter="H">H</button>
+        <button class="letter-chip" data-letter="I">I</button>
+        <button class="letter-chip" data-letter="J">J</button>
+      </section>
+      <section id="group-3" class="letter-grid" role="tabpanel" hidden>
+        <button class="letter-chip" data-letter="K">K</button>
+        <button class="letter-chip" data-letter="L">L</button>
+        <button class="letter-chip" data-letter="M">M</button>
+        <button class="letter-chip" data-letter="N">N</button>
+        <button class="letter-chip" data-letter="O">O</button>
+      </section>
+      <section id="group-4" class="letter-grid" role="tabpanel" hidden>
+        <button class="letter-chip" data-letter="P">P</button>
+        <button class="letter-chip" data-letter="Q">Q</button>
+        <button class="letter-chip" data-letter="R">R</button>
+        <button class="letter-chip" data-letter="S">S</button>
+        <button class="letter-chip" data-letter="T">T</button>
+      </section>
+      <section id="group-5" class="letter-grid" role="tabpanel" hidden>
+        <button class="letter-chip" data-letter="U">U</button>
+        <button class="letter-chip" data-letter="V">V</button>
+        <button class="letter-chip" data-letter="W">W</button>
+        <button class="letter-chip" data-letter="Y">Y</button>
+        <button class="letter-chip" data-letter="Z">Z</button>
+      </section>
+
+      <!-- Word Card -->
+      <div class="word-card" id="word-card">
+        <div class="word-card-inner">
+          <figure class="image-frame" id="image-container">
+            <img id="word-image" src="images/placeholder.png" alt="Press Spin to start" />
+          </figure>
+          <p class="word-label" id="current-word"></p>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <p class="question-text" id="question">Tap <strong>Spin</strong> to begin!</p>
+
+      <!-- Guess Options -->
+      <div id="guess-options" class="guess-grid" hidden></div>
+
+      <!-- Answer Feedback -->
+      <div id="answer-feedback" class="feedback" hidden>
+        <span id="answer-icon"></span>
+        <span id="answer-text"></span>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="spin-button" class="ctrl-btn ctrl-spin" type="button" aria-label="Spin for a new word">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          <span class="ctrl-label">Spin</span>
+        </button>
+        <button id="hear-word-button" class="ctrl-btn" type="button" aria-label="Hear the word">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+          <span class="ctrl-label">Hear</span>
+        </button>
+        <button id="play-sound-button" class="ctrl-btn" type="button" aria-label="Reveal initial sound">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span class="ctrl-label">Sound</span>
+        </button>
+        <button id="read-question-button" class="ctrl-btn" type="button" aria-label="Read the question aloud">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span class="ctrl-label">Read</span>
+        </button>
+      </div>
+
+      <!-- Streak indicator -->
+      <div id="streak-display" class="streak-display" hidden>
+        <div class="streak-flames" id="streak-flames"></div>
+        <span id="streak-count">0</span> in a row!
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN: Achievements                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="screen-achievements" class="screen">
+    <div class="achievements-container">
+      <header class="sub-header">
+        <button id="back-from-achievements" class="btn-icon-only" type="button" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h2>Achievements</h2>
+        <div></div>
+      </header>
+      <div id="achievements-grid" class="achievements-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN: Parent Dashboard                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="screen-dashboard" class="screen">
+    <div class="dashboard-container">
+      <header class="sub-header">
+        <button id="back-from-dashboard" class="btn-icon-only" type="button" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h2>Parent Dashboard</h2>
+        <div></div>
+      </header>
+
+      <!-- Profile selector for dashboard -->
+      <div class="dash-profile-selector" id="dash-profile-selector"></div>
+
+      <!-- Stats cards -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="dash-total-words">0</div>
+          <div class="stat-label">Words Learned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="dash-accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="dash-streak">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="dash-level">1</div>
+          <div class="stat-label">Level</div>
+        </div>
+      </div>
+
+      <!-- Letter mastery chart -->
+      <div class="dash-section">
+        <h3>Letter Mastery</h3>
+        <div class="letter-mastery-chart" id="letter-mastery-chart"></div>
+      </div>
+
+      <!-- Activity calendar -->
+      <div class="dash-section">
+        <h3>Activity (Last 30 Days)</h3>
+        <div class="activity-calendar" id="activity-calendar"></div>
+      </div>
+
+      <!-- Recent sessions -->
+      <div class="dash-section">
+        <h3>Recent Activity</h3>
+        <div id="recent-activity" class="recent-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- Settings Modal                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="settings-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <label for="voice-select">Voice</label>
+      <select id="voice-select"></select>
+      <div class="modal-actions">
+        <button id="reset-progress" class="btn btn-danger" type="button">Reset Progress</button>
+        <button id="view-achievements" class="btn btn-ghost" type="button">Achievements</button>
+        <button id="close-settings" class="btn btn-primary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Popup -->
+  <div id="achievement-popup" class="achievement-popup" hidden>
+    <div class="achievement-popup-inner">
+      <div class="achievement-glow"></div>
+      <span class="achievement-popup-icon" id="achievement-popup-icon"></span>
+      <div class="achievement-popup-text">
+        <strong id="achievement-popup-title">Achievement Unlocked!</strong>
+        <span id="achievement-popup-desc"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
 </body>
 </html>
